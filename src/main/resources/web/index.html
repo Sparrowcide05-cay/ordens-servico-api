@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordens de Serviço · Assistência Técnica</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Ordens de Serviço</h1>
+    <p>Painel da assistência técnica</p>
+  </header>
+
+  <main>
+    <section class="cartoes" id="resumo" aria-label="Resumo"></section>
+
+    <div class="grade">
+      <section class="painel">
+        <h2>Nova ordem de serviço</h2>
+        <form id="form-nova">
+          <label>Cliente <input name="cliente" required maxlength="100"></label>
+          <label>Telefone <input name="telefone" placeholder="(34) 99999-9999"></label>
+          <label>Tipo
+            <select name="tipo">
+              <option value="NOTEBOOK">Notebook</option>
+              <option value="DESKTOP">Desktop</option>
+              <option value="CELULAR">Celular</option>
+              <option value="TABLET">Tablet</option>
+              <option value="OUTRO">Outro</option>
+            </select>
+          </label>
+          <label>Aparelho <input name="aparelho" required maxlength="100" placeholder="Samsung Galaxy S23"></label>
+          <label>Defeito relatado <textarea name="defeitoRelatado" required rows="3" maxlength="1000"></textarea></label>
+          <button type="submit">Abrir OS</button>
+        </form>
+      </section>
+
+      <section class="painel">
+        <div class="filtros">
+          <h2>Ordens</h2>
+          <input id="busca" type="search" placeholder="Buscar cliente, aparelho ou nº">
+          <select id="filtro-status"><option value="">Todos os status</option></select>
+        </div>
+        <table>
+          <thead><tr><th>Nº</th><th>Cliente</th><th>Aparelho</th><th>Status</th><th>Orçamento</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+        <p id="vazio" class="vazio" hidden>Nenhuma ordem encontrada.</p>
+      </section>
+    </div>
+
+    <dialog id="detalhe"></dialog>
+  </main>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
