@@ -140,4 +140,4 @@ O CI roda tudo a cada push no GitHub Actions.
 
 ## Licença
 
-[MIT](LICENSE) © Cayo JCS Cortes
+[MIT](LICENSE) © Cayo José César Santos Cortes
